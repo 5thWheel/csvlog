@@ -9,8 +9,8 @@
 #include <type_traits>
 
 #define CSVLOG_VERSION_MAJOR 0
-#define CSVLOG_VERSION_MINOR 3
-#define CSVLOG_VERSION_PATCH 1
+#define CSVLOG_VERSION_MINOR 4
+#define CSVLOG_VERSION_PATCH 0
 
 #if defined (__cpp_lib_print)
 #include <print>
@@ -156,7 +156,7 @@ public:
         // Build "<timestamp> [file:func:line] [LEVEL] <message>" in one buffer.
         // memory_buffer keeps 500 bytes on the stack; it only allocates for longer lines.
         fmt::memory_buffer buf;
-        fmt::format_to(fmt::appender(buf), "{:%F %T}, ",tp);
+        fmt::format_to(fmt::appender(buf), "{:%F, %T}, ",tp);
         fmt::vformat_to(fmt::appender(buf), format_str, args);
 
         const std::string_view message(buf.data(), buf.size());
