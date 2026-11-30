@@ -10,7 +10,7 @@
 
 #define CSVLOG_VERSION_MAJOR 0
 #define CSVLOG_VERSION_MINOR 3
-#define CSVLOG_VERSION_PATCH 0
+#define CSVLOG_VERSION_PATCH 1
 
 #if defined (__cpp_lib_print)
 #include <print>
@@ -66,8 +66,7 @@ public:
             auto now = std::chrono::system_clock::now();
             auto tp = std::chrono::time_point_cast<std::chrono::seconds>(now);
 
-            return CSVLOG_MAKE_STRING("{}_{:%Y%m%d_%H%M%S}{}", filename_prefix,
-                tp, filename_extension);
+            return CSVLOG_MAKE_STRING("{}_{:%Y%m%d_%H%M%S}{}", filename_prefix, tp, filename_extension);
         }
     };
 
@@ -181,7 +180,7 @@ public:
     // instantiation only builds a small argument array and makes one call.
     template <typename... Args>
     void write_row(CSVLOG_FORMAT_STRING<Args...> format_str, Args&&... args) {
-        vlog(format_str.get(), fmt::make_format_args(args...))
+        vlog(format_str.get(), fmt::make_format_args(args...));
     }
 
     void set_max_row_count(size_t count) {
